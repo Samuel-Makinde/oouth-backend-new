@@ -9,7 +9,9 @@
 - Encounter drafts with revision checks and idempotency keys, plus an explicit sign action
 - Signed consultations fan out to journeys, pharmacy lines, and investigation orders
 - Pharmacy dispense with stock checks, diagnostics, nursing administrations, observations, handovers, beds, and admissions. Wards and beds are live records. Soga Amusa Private Ward and Medi Proze Ward start with two beds each. The super consultant can rename a ward, add a ward, and add a bed.
-- Medical background is append-only: past illness, surgery, current medication, family history, and immunization. Allergies are appended and are not deleted.
+- Medical background is append-only: past illness, surgery, current medication, family history, and immunization. Allergies are appended and are not deleted. On the vitals page those boxes are saved together, and any box can be left empty. A returning patient has vitals recorded only. The patient list shows up to 20 names and can be searched. Ward observations stay on the admitted-patient page.
+- The hospital wards are Soga Amusa Private Ward and Medi Proze Ward. Medical Ward A is not a ward. A nurse assigns a bed without a diagnosis or plan.
+- Visit receipts, consultation summaries, department cards, and investigation referrals print on one OOUTH letterhead. The visit receipt does not name the consultant.
 - Adult medicine catalogue searched by generic name. Each strength and dosage form is its own product, and the prescribed dose is entered separately. Adult and paediatric presentations stay separate. A presentation that is pending pharmacist approval is hidden from consultants.
 - Diagnosis pick-list searched by name or synonym, with symptoms kept separate from diseases.
 - Radiology examination list for scan orders, searched by name, body region, or abbreviation. The doctor enters the side, views, and reason.

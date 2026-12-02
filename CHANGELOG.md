@@ -2,6 +2,10 @@
 
 ## 0.1.1
 
+- Medical Ward A is removed. Patients who were on it move to a free bed on Soga Amusa Private Ward or Medi Proze Ward. A nurse assigns a bed without entering a diagnosis or plan.
+- On the vitals page, medical background is one form. Past illness, surgery, allergies, current medication, family history, and immunization can be saved together, and any box can be left empty. The patient list shows up to 20 names and can be searched.
+- Downloaded documents use one OOUTH letterhead. The visit receipt no longer names the consultant, and the total is written as NGN so the amount stays readable.
+- Nurses record ward observations for admitted patients. A separate vitals page covers patients the desk has checked in or registered. A new patient gets medical history and vitals. A returning patient gets vitals only.
 - The formulary import added 650 missing adult and paediatric presentations and did not change existing medicine codes. 471 of those stay pending pharmacist approval and are hidden from the consultant prescribing list. Running the import again inserts nothing.
 - Passing a visit to another consultant clears the super consultant’s slot, so that time can be booked again. If the receiving consultant is already booked at the same time, the visit still moves and is stored without a slot key.
 - Startup keeps Soga Amusa Private Ward and Medi Proze Ward, with beds 1 and 2. Existing occupied beds are left in place. The super consultant can rename a ward, add a ward, and add a bed. Those changes are audited.
