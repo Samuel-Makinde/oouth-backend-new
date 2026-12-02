@@ -3,12 +3,13 @@
 - Patient registration, login, logout, refresh, password change, and password reset
 - Role checks for patient, consultant, administrator, desk officer, nurse, pharmacist, and laboratory officer
 - Departments, consultants, availability, and weekday slots in Africa/Lagos
-- Online booking onto the super consultant, with one active booking per slot
+- Online booking onto the super consultant, with one active booking per slot. Passing that visit to another consultant frees the original time.
 - Paystack initialize, verify, and signed webhook, each reference applied once. A dummy or empty Paystack secret records the same payment as verified for testing.
 - Desk registration, walk-in visits, fictional desk payments, check-in, queue status, and request collection for physical visits
 - Encounter drafts with revision checks and idempotency keys, plus an explicit sign action
 - Signed consultations fan out to journeys, pharmacy lines, and investigation orders
-- Pharmacy dispense with stock checks, diagnostics, nursing administrations, observations, handovers, beds, and admissions
+- Pharmacy dispense with stock checks, diagnostics, nursing administrations, observations, handovers, beds, and admissions. Wards and beds are live records. Soga Amusa Private Ward and Medi Proze Ward start with two beds each. The super consultant can rename a ward, add a ward, and add a bed.
+- Medical background is append-only: past illness, surgery, current medication, family history, and immunization. Allergies are appended and are not deleted.
 - Adult medicine catalogue searched by generic name. Each strength and dosage form is its own product, and the prescribed dose is entered separately.
 - Diagnosis pick-list searched by name or synonym, with symptoms kept separate from diseases.
 - Radiology examination list for scan orders, searched by name, body region, or abbreviation. The doctor enters the side, views, and reason.

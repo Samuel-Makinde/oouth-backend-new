@@ -20,6 +20,8 @@ async function main() {
   await ensurePreviewCatalog(prisma, env.DEMO_STAFF_PASSWORD);
   const { ensureCorporateCatalog } = await import("./bootstrap/ensure-corporate-catalog");
   await ensureCorporateCatalog(prisma);
+  const { ensureHospitalWards } = await import("./bootstrap/ensure-wards");
+  await ensureHospitalWards(prisma);
   const { createApp } = await import("./app");
   const { createInlineQueue, createMailer, createObjectStorage, createPaystack, createRedisQueue } = await import("./providers");
   const mailer = createMailer(env);

@@ -54,6 +54,12 @@ export function createRouter(env: Env, mailer: Mailer, storage: ObjectStorage, p
   router.get("/patients/:id/records", protect(env), asyncHandler(async (req, res) => sendData(res, await encounters.patientRecords(req.actor!.id, req.params.id))));
   router.post("/patients/:id/allergies", protect(env), asyncHandler(async (req, res) => sendData(res, await encounters.addAllergy(req.actor!.id, req.params.id, req.body), 201)));
   router.get("/patients/:id/allergies", protect(env), asyncHandler(async (req, res) => sendData(res, await encounters.listAllergies(req.actor!.id, req.params.id))));
+  router.get("/patients/:id/background", protect(env), asyncHandler(async (req, res) => sendData(res, await encounters.listBackground(req.actor!.id, req.params.id))));
+  router.post("/patients/:id/background", protect(env), asyncHandler(async (req, res) => sendData(res, await encounters.addBackground(req.actor!.id, req.params.id, req.body), 201)));
+  router.get("/wards", protect(env), asyncHandler(async (req, res) => sendData(res, await operations.listWards(req.actor!.id))));
+  router.post("/wards", protect(env), asyncHandler(async (req, res) => sendData(res, await operations.createWard(req.actor!.id, req.body), 201)));
+  router.patch("/wards/:id", protect(env), asyncHandler(async (req, res) => sendData(res, await operations.renameWard(req.actor!.id, req.params.id, req.body))));
+  router.post("/wards/:id/beds", protect(env), asyncHandler(async (req, res) => sendData(res, await operations.addBed(req.actor!.id, req.params.id, req.body), 201)));
 
   router.get("/departments", asyncHandler(async (req, res) => {
     const paging = pageQuery({ page: String(req.query.page ?? ""), pageSize: String(req.query.pageSize ?? "100") });

@@ -125,7 +125,7 @@ A route below lists only the errors that are specific to it. The shared errors s
 ### POST /api/patients/:id/allergies
 
 - Purpose: append an allergy. Allergies are not deleted.
-- Permission: the patient, a consultant with a visit for that patient, or the super consultant.
+- Permission: the patient, a nurse, a consultant with a visit for that patient, or the super consultant.
 - Request body: `{ "substance": "Penicillin", "reaction": "Rash" }`
 - Response example: `{ "data": { "id": "uuid", "substance": "Penicillin", "reaction": "Rash" } }`
 - Errors: 403 when the caller cannot write for that patient.
@@ -137,6 +137,55 @@ A route below lists only the errors that are specific to it. The shared errors s
 - Request body: none.
 - Response example: `{ "data": [{ "id": "uuid", "substance": "Penicillin" }] }`
 - Errors: 403 when a patient asks for another patient's list.
+
+### GET /api/patients/:id/background
+
+- Purpose: list medical background entries, newest first. A later entry does not replace an earlier one.
+- Permission: the patient, a nurse, a consultant, or an administrator.
+- Request body: none.
+- Response example: `{ "data": [{ "id": "uuid", "kind": "past_illness", "detail": "Asthma", "recordedAt": "2026-12-02T08:00:00.000Z" }] }`
+- Errors: 403 when the caller cannot read that patient.
+
+### POST /api/patients/:id/background
+
+- Purpose: add one medical background entry.
+- Permission: a nurse or a consultant.
+- Request body: `{ "kind": "past_illness", "detail": "Asthma" }`
+- `kind` is one of `past_illness`, `surgery`, `current_medication`, `family_history`, `immunization`.
+- Response example: `{ "data": { "id": "uuid", "kind": "past_illness", "detail": "Asthma" } }`
+- Errors: 400 when the detail is shorter than two characters. 403 for other roles.
+
+### GET /api/wards
+
+- Purpose: list wards and beds.
+- Permission: consultant, nurse, administrator, or desk officer.
+- Request body: none.
+- Response example: `{ "data": { "wards": [{ "id": "ward_soga_amusa", "name": "Soga Amusa Private Ward" }], "beds": [{ "id": "ward_soga_amusa_bed_1", "wardId": "ward_soga_amusa", "label": "1" }] } }`
+- Errors: 403.
+
+### POST /api/wards
+
+- Purpose: add a ward.
+- Permission: the super consultant.
+- Request body: `{ "name": "Soga Amusa Private Ward" }`
+- Response example: `{ "data": { "id": "ward_soga_amusa", "name": "Soga Amusa Private Ward" } }`
+- Errors: 403 for any other caller.
+
+### PATCH /api/wards/:id
+
+- Purpose: rename a ward. The ward id stays the same.
+- Permission: the super consultant.
+- Request body: `{ "name": "Medi Proze Ward" }`
+- Response example: `{ "data": { "id": "ward_medi_proze", "name": "Medi Proze Ward" } }`
+- Errors: 403, 404.
+
+### POST /api/wards/:id/beds
+
+- Purpose: add a bed to a ward.
+- Permission: the super consultant.
+- Request body: `{ "label": "2" }`
+- Response example: `{ "data": { "id": "bed-id", "wardId": "ward_soga_amusa", "label": "2" } }`
+- Errors: 403, 404, 409 when that label is already on the ward.
 
 ## Departments and consultants
 
@@ -236,11 +285,11 @@ A route below lists only the errors that are specific to it. The shared errors s
 
 ### POST /api/appointments/:id/direct
 
-- Purpose: send a super-consultant visit to another consultant.
+- Purpose: send a super-consultant visit to another consultant and free the super consultant’s original time for a new booking.
 - Permission: the super consultant.
 - Request body: `{ "consultantSlug": "demo-consultant-a" }`
-- Response example: `{ "data": { "id": "uuid", "consultantSlug": "demo-consultant-a" } }`
-- Errors: 403 for any other caller.
+- Response example: `{ "data": { "id": "uuid", "consultantSlug": "demo-consultant-a", "slotKey": null } }`
+- Errors: 403 for any other caller. The visit still moves when the receiving consultant is already booked at that clock time; in that case `slotKey` is empty and the original time is free.
 
 ### POST /api/appointments/:id/triage
 

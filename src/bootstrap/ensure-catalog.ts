@@ -116,9 +116,10 @@ export async function ensurePreviewCatalog(prisma: PrismaClient, password: strin
     await prisma.user.create({ data: { ...person, phone: "", passwordHash } });
   }
 
-  await prisma.ward.create({ data: { id: "ward_medical_a", name: "Medical Ward A" } });
-  for (const label of ["A1", "A2", "A3", "A4", "A5", "A6"]) {
-    await prisma.bed.create({ data: { id: `bed_${label.toLowerCase()}`, wardId: "ward_medical_a", label } });
+  await prisma.ward.create({ data: { id: "ward_soga_amusa", name: "Soga Amusa Private Ward" } });
+  await prisma.ward.create({ data: { id: "ward_medi_proze", name: "Medi Proze Ward" } });
+  for (const [wardId, label] of [["ward_soga_amusa", "1"], ["ward_soga_amusa", "2"], ["ward_medi_proze", "1"], ["ward_medi_proze", "2"]] as const) {
+    await prisma.bed.create({ data: { id: `${wardId}_bed_${label}`, wardId, label } });
   }
   await prisma.inventoryItem.createMany({
     data: [

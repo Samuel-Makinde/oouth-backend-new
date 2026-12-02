@@ -2,7 +2,9 @@
 
 ## 0.1.1
 
-- The consultation medicine catalogue lists each generic name, strength, and dosage form as its own product. A prescription dose is entered for the patient and is not copied from the product strength.
+- Passing a visit to another consultant clears the super consultant’s slot, so that time can be booked again. If the receiving consultant is already booked at the same time, the visit still moves and is stored without a slot key.
+- Startup keeps Soga Amusa Private Ward and Medi Proze Ward, with beds 1 and 2. Existing occupied beds are left in place. The super consultant can rename a ward, add a ward, and add a bed. Those changes are audited.
+- A nurse or consultant can append medical background (past illness, surgery, current medication, family history, immunization). A nurse can also append an allergy. Earlier entries stay on the chart.
 - The live consultation overview keeps a short patient history on the page, and each section opens for the rest of the detail.
 - Diagnoses and radiology examinations are stored as searchable catalogues and used when a consultant records a diagnosis or requests a scan.
 - The consultation laboratory list uses the investigation guide. Search matches the test name, abbreviation, specimen, or group. A panel stays one order. Tests that already have a corporate price keep it.

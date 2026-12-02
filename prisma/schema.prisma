@@ -226,6 +226,16 @@ model Allergy {
   @@index([patientUserId])
 }
 
+model MedicalBackgroundEntry {
+  id               String   @id @default(uuid())
+  patientUserId    String
+  kind             String
+  detail           String
+  recordedByUserId String
+  recordedAt       DateTime @default(now())
+  @@index([patientUserId, recordedAt])
+}
+
 model Journey {
   id                 String    @id @default(uuid())
   reference          String    @unique
