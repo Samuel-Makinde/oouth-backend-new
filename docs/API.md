@@ -198,11 +198,22 @@ A route below lists only the errors that are specific to it. The shared errors s
 - Response example: `{ "data": [{ "slug": "cardiology", "name": "Cardiology", "patientBooking": true }] }`
 - Errors: none specific.
 
+### GET /api/slots
+
+- Method: GET
+- URL: `/api/slots`
+- Purpose: list the super consultant’s open times for one Lagos calendar date. A visit that has been directed to another consultant is no longer counted, so that time is open again for both physical and virtual booking.
+- Permission: public.
+- Query: `date=2026-12-02` (required, `YYYY-MM-DD`), and `type=physical|virtual`. `visit` is accepted as the same query.
+- Request body: none.
+- Response example: `{ "data": [{ "date": "2026-12-02", "time": "08:00", "startsAt": "2026-12-02T07:00:00.000Z", "endsAt": "2026-12-02T08:00:00.000Z" }] }`
+- Errors: 400 when `date` is missing or not `YYYY-MM-DD`, or when neither `type` nor `visit` is `physical` or `virtual`. An empty array means the day is closed or fully booked.
+
 ### GET /api/departments/:slug/slots
 
 - Purpose: list open super-consultant slots for one Lagos calendar date.
 - Permission: public.
-- Query: `date=2026-11-12`, `visit=physical|virtual`.
+- Query: `date=2026-11-12`, `type=physical|virtual`. `visit` is accepted as the same query. When neither is `physical`, the times are virtual.
 - Request body: none.
 - Response example: `{ "data": [{ "startsAt": "2026-11-12T07:00:00.000Z", "endsAt": "2026-11-12T08:00:00.000Z" }] }`
 - Errors: 404 when the department slug does not exist. An empty array means the day is closed or fully booked.

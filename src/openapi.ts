@@ -20,6 +20,7 @@ export const openApiDocument = {
     "/auth/change-password": { post: { summary: "Change the signed-in password", tags: ["Auth"], security: [{ cookieAuth: [] }] } },
     "/patients/me": { get: { summary: "Patient profile", tags: ["Patients"] }, patch: { summary: "Update patient profile", tags: ["Patients"] } },
     "/departments": { get: { summary: "List departments", tags: ["Catalog"] } },
+    "/slots": { get: { summary: "Open super-consultant booking times", tags: ["Catalog"] } },
     "/departments/{slug}/slots": { get: { summary: "Open booking slots", tags: ["Catalog"] } },
     "/consultants": { get: { summary: "List consultants", tags: ["Catalog"] } },
     "/consultants/{slug}": { get: { summary: "One consultant", tags: ["Catalog"] } },

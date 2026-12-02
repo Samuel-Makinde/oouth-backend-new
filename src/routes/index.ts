@@ -4,7 +4,7 @@ import multer from "multer";
 import type { Env } from "../config/env";
 import { accessCookieName, issueSession, readAccessToken, refreshCookieName } from "../lib/auth";
 import { asyncHandler, pageQuery, paged, sendData, type AuthedRequest } from "../lib/http";
-import { unauthorized } from "../lib/errors";
+import { badRequest, unauthorized } from "../lib/errors";
 import { prisma } from "../lib/prisma";
 import { publicNotification } from "../lib/present";
 import { createAppointmentService } from "../services/appointments.service";
@@ -66,8 +66,15 @@ export function createRouter(env: Env, mailer: Mailer, storage: ObjectStorage, p
     const rows = await operations.departments({ group: stringQuery(req.query.group), booking: stringQuery(req.query.booking) });
     sendData(res, paged(rows.slice(paging.skip, paging.skip + paging.pageSize), rows.length, paging.page, paging.pageSize));
   }));
+  router.get("/slots", asyncHandler(async (req, res) => {
+    const date = String(req.query.date ?? "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw badRequest("A date in YYYY-MM-DD form is required.");
+    const visit = visitChoice(req.query);
+    if (!visit) throw badRequest("The visit type must be physical or virtual.");
+    sendData(res, await appointments.slots("", date, visit));
+  }));
   router.get("/departments/:slug/slots", asyncHandler(async (req, res) => {
-    const visit = req.query.type === "physical" ? "physical" : "virtual";
+    const visit = req.query.type === "physical" || req.query.visit === "physical" ? "physical" : "virtual";
     sendData(res, await appointments.slots(req.params.slug, String(req.query.date ?? ""), visit));
   }));
   router.get("/consultants", asyncHandler(async (req, res) => sendData(res, await operations.consultants({ department: stringQuery(req.query.department), booking: stringQuery(req.query.booking) }))));
@@ -201,6 +208,11 @@ function refreshTokens(req: AuthedRequest) {
 function headerToken(value: string | undefined) {
   if (!value?.startsWith("Bearer ")) return "";
   return value.slice(7);
+}
+
+function visitChoice(query: Request["query"]) {
+  const raw = String(query.type ?? query.visit ?? "");
+  return raw === "physical" || raw === "virtual" ? raw : null;
 }
 
 function stringQuery(value: unknown) {

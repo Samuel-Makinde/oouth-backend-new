@@ -2,6 +2,7 @@
 
 ## 0.1.1
 
+- The booking receipt downloads at once as a letterhead PDF. The public calendar reads the super consultant’s open times from the server, so directing a physical or virtual visit frees that time. The nurse vitals form shows the BMI working, the patient’s gender, and the adult weight band.
 - Medical Ward A is removed. Patients who were on it move to a free bed on Soga Amusa Private Ward or Medi Proze Ward. A nurse assigns a bed without entering a diagnosis or plan.
 - On the vitals page, medical background is one form. Past illness, surgery, allergies, current medication, family history, and immunization can be saved together, and any box can be left empty. The patient list shows up to 20 names and can be searched.
 - Downloaded documents use one OOUTH letterhead. The visit receipt no longer names the consultant, and the total is written as NGN so the amount stays readable.
