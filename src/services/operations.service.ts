@@ -788,7 +788,13 @@ export function createOperationsService(prisma: PrismaClient) {
     async catalog(kind: "medications" | "diagnoses" | "imaging-studies" | "laboratory-tests", actorId: string) {
       const actor = await requireUser(prisma, actorId);
       if (!["consultant", "administrator", "pharmacist", "laboratory_officer"].includes(actor.role)) throw forbidden("You cannot open this catalog.");
-      if (kind === "medications") return prisma.catalogMedication.findMany({ orderBy: [{ name: "asc" }, { form: "asc" }, { strength: "asc" }] });
+      if (kind === "medications") {
+        const showPending = actor.role === "pharmacist" || actor.role === "administrator";
+        return prisma.catalogMedication.findMany({
+          where: showPending ? undefined : { NOT: { safetyNote: { contains: "[formulary-pending]" } } },
+          orderBy: [{ name: "asc" }, { form: "asc" }, { strength: "asc" }],
+        });
+      }
       if (kind === "diagnoses") return prisma.catalogDiagnosis.findMany({ orderBy: [{ category: "asc" }, { name: "asc" }] });
       if (kind === "imaging-studies") return prisma.catalogImaging.findMany({ orderBy: [{ modality: "asc" }, { name: "asc" }] });
       return prisma.catalogLaboratory.findMany({ orderBy: [{ section: "asc" }, { name: "asc" }] });

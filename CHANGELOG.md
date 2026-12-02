@@ -2,6 +2,7 @@
 
 ## 0.1.1
 
+- The formulary import added 650 missing adult and paediatric presentations and did not change existing medicine codes. 471 of those stay pending pharmacist approval and are hidden from the consultant prescribing list. Running the import again inserts nothing.
 - Passing a visit to another consultant clears the super consultant’s slot, so that time can be booked again. If the receiving consultant is already booked at the same time, the visit still moves and is stored without a slot key.
 - Startup keeps Soga Amusa Private Ward and Medi Proze Ward, with beds 1 and 2. Existing occupied beds are left in place. The super consultant can rename a ward, add a ward, and add a bed. Those changes are audited.
 - A nurse or consultant can append medical background (past illness, surgery, current medication, family history, immunization). A nurse can also append an allergy. Earlier entries stay on the chart.
